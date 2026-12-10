@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Loterias Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador Loterias</h1>
+        
+        <div class="seletor-loteria">
+            <button id="btn-mega" class="active" onclick="mudarLoteria('megasena', 6, 1, 60)">Mega-Sena</button>
+            <button id="btn-loto" onclick="mudarLoteria('lotofacil', 15, 1, 25)">Lotofácil</button>
+            <button id="btn-quina" onclick="mudarLoteria('quina', 5, 1, 80)">Quina</button>
+            <button id="btn-lotomania" onclick="mudarLoteria('lotomania', 50, 0, 99)">Lotomania</button>
+        </div>
+
+        <div class="card">
+            <h3 id="titulo-aposta">Sua Aposta (Mega-Sena)</h3>
+            
+            <div style="margin-bottom: 15px;">
+                <input type="number" id="input-concurso" placeholder="Nº do Concurso (opcional - vazio busca os 10 últimos)" 
+                       style="width: 85%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; text-align: center;">
+            </div>
+
+            <div id="campos-aposta" class="grid-inputs"></div>
+
+            <div class="botoes-acao">
+                <button class="btn btn-conferir" onclick="conferirAposta()">Conferir Oficial</button>
+                <button class="btn btn-simular" onclick="gerarAleatorio()">Simular Jogo</button>
+                <button class="btn btn-salvar" onclick="salvarFavorito()">⭐ Salvar</button>
+                <button id="btn-gerar-qr" class="btn btn-gerar-qr" onclick="gerarQRCodeAposta()">📲 Gerar QR Code</button>
+                <button id="btn-qr" class="btn btn-qr" onclick="alternarScannerQR()">📷 Ler QR Code</button>
+                <button class="btn btn-galeria" onclick="abrirSeletorGaleria()">🖼️ Ler da Galeria</button>
+                <input type="file" id="input-qr-file" accept="image/*" style="display: none;" onchange="lerQRCodeDeArquivo(event)">
+            </div>
+
+            <!-- Área de Exibição do QR Code Gerado -->
+            <div id="gerador-qr-container" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 12px; border: 2px solid #e2e8f0;">
+                <h4 style="margin: 0 0 10px 0; color: #333;">Bilhete Digital (QR Code)</h4>
+                <p id="info-qr-gerado" style="font-size: 0.9rem; color: #555; margin-bottom: 12px;"></p>
+                <div id="qrcode-canvas" style="display: flex; justify-content: center; margin: 10px auto;"></div>
+                <div style="margin-top: 12px;">
+                    <button class="btn btn-simular" onclick="baixarQRCode()">⬇️ Baixar Imagem</button>
+                    <button class="btn btn-limpar" style="margin-top: 5px;" onclick="fecharGeradorQR()">Fechar</button>
+                </div>
+            </div>
+
+            <!-- Área da Câmera para Leitura do QR Code -->
+            <div id="leitor-qr-container" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 12px; border: 2px dashed #ccc;">
+                <p style="font-size: 0.9rem; color: #555; margin-top: 0;">
+                    Aponte a câmera para o QR Code da aposta para preencher e conferir automaticamente.
+                </p>
+                <div id="reader" style="width: 100%; max-width: 350px; margin: 0 auto; border-radius: 8px; overflow: hidden;"></div>
+                <button class="btn btn-limpar" onclick="pararScannerQR()">Fechar Câmera</button>
+            </div>
+
+            <!-- Div oculta auxiliar para leitura de arquivo via html5-qrcode -->
+            <div id="reader-file-hidden" style="display: none;"></div>
+        </div>
+
+        <div id="resultado" class="resultado-area">
+            <p>Selecione os números e clique em conferir.</p>
+        </div>
+
+        <div class="card">
+            <h3>⭐ Meus Favoritos</h3>
+            <div id="lista-favoritos"></div>
+            <button class="btn btn-limpar" onclick="limparFavoritos()">Limpar Lista</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
